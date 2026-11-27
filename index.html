@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAHMI AYUB — Informatique USTHB · Cybersécurité &amp; Design Graphique</title>
+  <meta name="description" content="Portfolio de BRAHMI AYUB, étudiant en informatique à l'USTHB passionné par la cybersécurité et le design graphique." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barre de progression de scroll -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Flou progressif en haut de page au scroll -->
+  <div class="top-scroll-blur" id="topScrollBlur" aria-hidden="true"></div>
+
+  <!-- Overlay grille typographique (activable via le bouton Grille) -->
+  <div class="design-grid-overlay" id="designGridOverlay" aria-hidden="true">
+    <div class="grid-cols">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Barre de navigation flottante style Sawad -->
+  <header class="top-nav-wrap">
+    <nav class="floating-nav" aria-label="Navigation principale">
+      <a href="#home" class="floating-nav__item is-active" title="Accueil" aria-label="Accueil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+      </a>
+      <a href="#about" class="floating-nav__item" title="À propos" aria-label="À propos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"></path>
+        </svg>
+      </a>
+      <a href="#skills" class="floating-nav__item" title="Compétences &amp; Outils" aria-label="Compétences et Outils">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+        </svg>
+      </a>
+      <a href="#journey" class="floating-nav__item" title="Parcours USTHB" aria-label="Parcours">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </a>
+      <a href="#contact" class="floating-nav__item" title="Contact" aria-label="Contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+      </a>
+      <span class="floating-nav__sep" aria-hidden="true"></span>
+      <button type="button" class="floating-nav__item btn-grid-toggle" id="gridToggle" aria-pressed="false" title="Afficher la grille typographique">
+        <span class="mono">#</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Quadrillage subtil en arrière-plan sur la première section -->
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Colonne gauche fixe : Carte Profil style Sawad -->
+    <aside class="profile-sidebar">
+      <div class="profile-card">
+        <!-- Arc décoratif en pointillés orange en haut -->
+        <svg class="profile-arc profile-arc--top" viewBox="0 0 180 90" aria-hidden="true">
+          <path d="M 15 0 A 75 75 0 0 0 165 0" fill="none" stroke="#F46C38" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" />
+        </svg>
+
+        <div class="profile-card__photo">
+          <img src="assets/profile.jpg" alt="Photo de profil de BRAHMI AYUB" class="profile-art" />
+        </div>
+
+        <h2 class="profile-card__name">BRAHMI AYUB</h2>
+
+        <!-- Arc décoratif + badge flamme orange -->
+        <div class="profile-badge-row" aria-hidden="true">
+          <svg class="profile-arc profile-arc--mid" viewBox="0 0 180 68">
+            <path d="M 0 60 Q 95 55 128 8" fill="none" stroke="#F46C38" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" />
+          </svg>
+          <span class="flame-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.7 2.4c.3 3.2-1.8 5.2-3.5 7-1.4 1.5-2.7 3-2.7 5.2A5.5 5.5 0 0 0 12 20a5.5 5.5 0 0 0 5.5-5.5c0-2.8-1.5-4.9-3.1-7-.4-.5-.8-1.1-1.1-1.8-.2 1.2-.8 2.1-1.4 2.7.5-1.9.8-3.8.8-6z"/>
+            </svg>
+          </span>
+        </div>
+
+        <p class="profile-card__bio">
+          Étudiant en 3ème année informatique à l’<strong>USTHB</strong>, passionné par la cybersécurité et le design graphique.
+        </p>
+
+        <p class="profile-card__location mono">Alger, Algérie</p>
+
+        <div class="profile-socials">
+          <a href="#contact" class="social-icon" title="Me contacter" aria-label="Me contacter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <polyline points="3,7 12,13 21,7"></polyline>
+            </svg>
+          </a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+          <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="social-icon" title="Behance" aria-label="Behance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"></path>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Colonne droite défilante -->
+    <main class="main-content">
+      <!-- Hero -->
+      <section class="hero-section" id="home">
+        <div class="availability-tag">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Étudiant 3ème année Informatique · USTHB</span>
+        </div>
+
+        <h1 class="sawad-title hero__title">
+          <span class="title-line title-line--1">CYBER &amp;</span><br />
+          <span class="title-line title-line--2 sawad-title--muted">DESIGN</span>
+        </h1>
+
+        <p class="hero-lead">
+          Je suis <strong>BRAHMI AYUB</strong>, étudiant en 3ème année informatique à l’<strong>USTHB</strong>.
+          Je combine la rigueur technique de la <strong>cybersécurité</strong> avec la créativité du <strong>design graphique</strong> pour concevoir des interfaces claires, sûres et percutantes.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn--orange">Me contacter</a>
+        </div>
+
+        <!-- Ligne de repères façon Sawad KPIs (sans chiffres inventés) -->
+        <div class="kpi-strip">
+          <div class="kpi-item">
+            <strong class="kpi-value">USTHB</strong>
+            <span class="kpi-label">3ÈME ANNÉE INFORMATIQUE<br />ALGER, ALGÉRIE</span>
+          </div>
+          <div class="kpi-item">
+            <strong class="kpi-value">CYBER</strong>
+            <span class="kpi-label">LINUX · RÉSEAUX<br />SÉCURITÉ WEB</span>
+          </div>
+          <div class="kpi-item">
+            <strong class="kpi-value">DESIGN</strong>
+            <span class="kpi-label">ILLUSTRATOR · FIGMA<br />IDENTITÉ &amp; UI</span>
+          </div>
+        </div>
+
+        <!-- 2 cartes colorées signature Sawad -->
+        <div class="feature-cards">
+          <a href="#skills" class="feature-card feature-card--orange">
+            <svg class="feature-card__pattern" viewBox="0 0 320 200" aria-hidden="true">
+              <path d="M -20 40 Q 90 10 150 90 T 340 120" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+              <path d="M 10 170 Q 120 110 210 150 T 340 40" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+            </svg>
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </span>
+            <h3>CYBERSÉCURITÉ,<br />LINUX &amp; RÉSEAUX</h3>
+            <span class="feature-card__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="#skills" class="feature-card feature-card--lime">
+            <svg class="feature-card__pattern" viewBox="0 0 320 200" aria-hidden="true">
+              <polyline points="-10,160 70,30 140,150 220,25 330,140" fill="none" stroke="rgba(17,17,17,0.14)" stroke-width="2.5" />
+            </svg>
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </span>
+            <h3>DESIGN GRAPHIQUE,<br />ILLUSTRATOR &amp; UI</h3>
+            <span class="feature-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- À propos -->
+      <section class="content-section" id="about">
+        <h2 class="sawad-title section-heading">
+          APPROCHE<br />
+          <span class="sawad-title--muted">HYBRIDE</span>
+        </h2>
+
+        <div class="about-grid">
+          <div class="surface-card">
+            <p>
+              Étudiant en 3ème année informatique à l’<strong>Université des Sciences et de la Technologie Houari Boumediene (USTHB)</strong>, je construis mon profil à la frontière entre deux univers complémentaires : la <strong>cybersécurité</strong> et le <strong>design graphique</strong>.
+            </p>
+            <p>
+              La sécurité m’apprend à comprendre les systèmes, anticiper les failles et écrire du code fiable. Le design graphique me permet de structurer l’information, créer des identités visuelles fortes et concevoir des interfaces agréables à utiliser.
+            </p>
+          </div>
+
+          <div class="surface-card surface-card--tinted">
+            <span class="mono mini-eyebrow">CYBER × DESIGN</span>
+            <h3>Pourquoi cette double approche ?</h3>
+            <ul class="clean-list">
+              <li>Allier sens du détail visuel et rigueur technique</li>
+              <li>Concevoir des interfaces claires pour des outils techniques</li>
+              <li>Créer des visuels, affiches et identités pour le web et le print</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compétences & Outils -->
+      <section class="content-section" id="skills">
+        <h2 class="sawad-title section-heading">
+          OUTILS &amp;<br />
+          <span class="sawad-title--muted">COMPÉTENCES</span>
+        </h2>
+
+        <div class="skills-grid">
+          <!-- Carte Cybersécurité -->
+          <article class="skill-card skill-card--cyber">
+            <div class="skill-ambient-icons" aria-hidden="true">
+              <svg class="float-logo float-logo--1" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2c-2.1 0-3.5 1.7-3.5 4.2 0 1.2.3 2.1.6 2.8-1.6 1.2-2.7 3.5-2.7 6 0 1.7.6 3.1 1.6 4l-.9 1.4c-.3.4 0 1 .5 1h3.2c.4 0 .7-.3.7-.7v-.9h1v.9c0 .4.3.7.7.7h3.2c.5 0 .8-.6.5-1l-.9-1.4c1-.9 1.6-2.3 1.6-4 0-2.5-1.1-4.8-2.7-6 .3-.7.6-1.6.6-2.8C15.5 3.7 14.1 2 12 2z"/>
+              </svg>
+              <svg class="float-logo float-logo--2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              <svg class="float-logo float-logo--3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <rect x="9" y="10" width="6" height="5" rx="1"></rect>
+              </svg>
+              <svg class="float-logo float-logo--4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </div>
+
+            <div class="skill-card__top">
+              <span class="skill-badge-label mono">SEC_01</span>
+            </div>
+            <h3>Cybersécurité &amp; Réseaux</h3>
+            <p class="skill-card__desc">
+              Linux, ligne de commande, bases des réseaux, analyse web et pratique CTF.
+            </p>
+
+            <div class="skill-logo-dock" aria-label="Outils Cybersécurité">
+              <span class="mini-logo" title="Linux">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.1 0-3.5 1.7-3.5 4.2 0 1.2.3 2.1.6 2.8-1.6 1.2-2.7 3.5-2.7 6 0 1.7.6 3.1 1.6 4l-.9 1.4c-.3.4 0 1 .5 1h3.2c.4 0 .7-.3.7-.7v-.9h1v.9c0 .4.3.7.7.7h3.2c.5 0 .8-.6.5-1l-.9-1.4c1-.9 1.6-2.3 1.6-4 0-2.5-1.1-4.8-2.7-6 .3-.7.6-1.6.6-2.8C15.5 3.7 14.1 2 12 2z"/></svg>
+              </span>
+              <span class="mini-logo" title="Bash / Terminal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="5 16 10 11 5 6"/><line x1="12" y1="18" x2="19" y2="18"/></svg>
+              </span>
+              <span class="mini-logo" title="OWASP / Sécurité">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-3.5 7-9V5l-7-2.5L5 5v7c0 5.5 7 9 7 9z"/></svg>
+              </span>
+              <span class="mini-logo" title="Wireshark / Réseau">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 16c4 0 5-9 9-9s4 9 9 9"/><line x1="3" y1="19" x2="21" y2="19"/></svg>
+              </span>
+            </div>
+
+            <div class="tag-cloud">
+              <span>Linux / Bash</span>
+              <span>OWASP Top 10</span>
+              <span>Nmap &amp; Wireshark</span>
+              <span>Burp Suite</span>
+              <span>TryHackMe</span>
+            </div>
+          </article>
+
+          <!-- Carte Design Graphique -->
+          <article class="skill-card skill-card--design">
+            <div class="skill-ambient-icons" aria-hidden="true">
+              <svg class="float-logo float-logo--1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                <text x="6.5" y="16" fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="700" font-size="9">Ai</text>
+              </svg>
+              <svg class="float-logo float-logo--2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                <text x="6" y="16" fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="700" font-size="9">Ps</text>
+              </svg>
+              <svg class="float-logo float-logo--3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              </svg>
+              <svg class="float-logo float-logo--4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M9 3h3v6H9a3 3 0 0 1 0-6zM12 3h3a3 3 0 0 1 0 6h-3V3zM9 9h3v6H9a3 3 0 0 1 0-6zM9 15h3v3a3 3 0 1 1-3-3z"></path>
+                <circle cx="15" cy="12" r="3"></circle>
+              </svg>
+            </div>
+
+            <div class="skill-card__top">
+              <span class="skill-badge-label mono">DSN_02</span>
+            </div>
+            <h3>Design Graphique &amp; UI</h3>
+            <p class="skill-card__desc">
+              Identités visuelles, affiches, typographie et maquettes d’interfaces web.
+            </p>
+
+            <div class="skill-logo-dock" aria-label="Outils Design Graphique">
+              <span class="mini-logo" title="Adobe Illustrator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><text x="6.5" y="15.5" fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="700" font-size="9">Ai</text></svg>
+              </span>
+              <span class="mini-logo" title="Adobe Photoshop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><text x="6" y="15.5" fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="700" font-size="9">Ps</text></svg>
+              </span>
+              <span class="mini-logo" title="Figma">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 3h3v6H9a3 3 0 0 1 0-6zM12 3h3a3 3 0 0 1 0 6h-3V3zM9 9h3v6H9a3 3 0 0 1 0-6zM9 15h3v3a3 3 0 1 1-3-3z"/><circle cx="15" cy="12" r="3"/></svg>
+              </span>
+              <span class="mini-logo" title="Design Vectoriel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19l7-7 2.5 2.5-7 7L12 19z"/><path d="M17.5 13.5L16 6 3 3l3 13 7.5 1.5 4-4z"/></svg>
+              </span>
+            </div>
+
+            <div class="tag-cloud">
+              <span>Illustrator</span>
+              <span>Photoshop</span>
+              <span>Figma</span>
+              <span>Branding</span>
+              <span>Typographie</span>
+            </div>
+          </article>
+
+          <!-- Carte Informatique & Dev -->
+          <article class="skill-card skill-card--dev">
+            <div class="skill-ambient-icons" aria-hidden="true">
+              <svg class="float-logo float-logo--1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 3l1.6 15.6L12 21l6.4-2.4L20 3H4z"></path>
+                <path d="M16 7.5H8.5l.3 3.5h6.9l-.5 4.5-3.2 1-3.2-1-.2-2"></path>
+              </svg>
+              <svg class="float-logo float-logo--2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 3l1.6 15.6L12 21l6.4-2.4L20 3H4z"></path>
+                <path d="M8 7.5h8l-4 3.5h3.5l-.5 4.5-3 1-3-1"></path>
+              </svg>
+              <svg class="float-logo float-logo--3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                <text x="6.5" y="16" fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="700" font-size="9">JS</text>
+              </svg>
+              <svg class="float-logo float-logo--4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+
+            <div class="skill-card__top">
+              <span class="skill-badge-label mono">DEV_03</span>
+            </div>
+            <h3>Informatique &amp; Dev</h3>
+            <p class="skill-card__desc">
+              Algorithmique, langages de programmation et développement web moderne.
+            </p>
+
+            <div class="skill-logo-dock" aria-label="Outils Développement">
+              <span class="mini-logo" title="HTML5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3l1.6 15.6L12 21l6.4-2.4L20 3H4z"/><text x="8.8" y="15.5" fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5">5</text></svg>
+              </span>
+              <span class="mini-logo" title="CSS3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3l1.6 15.6L12 21l6.4-2.4L20 3H4z"/><text x="8.8" y="15.5" fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="700" font-size="8.5">3</text></svg>
+              </span>
+              <span class="mini-logo" title="JavaScript">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><text x="6.5" y="15.5" fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="700" font-size="9">JS</text></svg>
+              </span>
+              <span class="mini-logo" title="Git / Code">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+            </div>
+
+            <div class="tag-cloud">
+              <span>HTML5 / CSS3</span>
+              <span>JavaScript</span>
+              <span>C / Python / Java</span>
+              <span>SQL</span>
+              <span>Git &amp; GitHub</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Grille 2 colonnes façon "Tools" de Sawad -->
+        <div class="tools-grid">
+          <div class="tool-tile">
+            <div class="tool-tile__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.1 0-3.5 1.7-3.5 4.2 0 1.2.3 2.1.6 2.8-1.6 1.2-2.7 3.5-2.7 6 0 1.7.6 3.1 1.6 4l-.9 1.4c-.3.4 0 1 .5 1h3.2c.4 0 .7-.3.7-.7v-.9h1v.9c0 .4.3.7.7.7h3.2c.5 0 .8-.6.5-1l-.9-1.4c1-.9 1.6-2.3 1.6-4 0-2.5-1.1-4.8-2.7-6 .3-.7.6-1.6.6-2.8C15.5 3.7 14.1 2 12 2z"/></svg>
+            </div>
+            <div>
+              <h4>Linux &amp; Bash</h4>
+              <p>Système &amp; Terminal</p>
+            </div>
+          </div>
+
+          <div class="tool-tile">
+            <div class="tool-tile__icon tool-tile__icon--ai">
+              <span class="mono">Ai</span>
+            </div>
+            <div>
+              <h4>Adobe Illustrator</h4>
+              <p>Design Vectoriel</p>
+            </div>
+          </div>
+
+          <div class="tool-tile">
+            <div class="tool-tile__icon tool-tile__icon--ps">
+              <span class="mono">Ps</span>
+            </div>
+            <div>
+              <h4>Adobe Photoshop</h4>
+              <p>Visuels &amp; Retouche</p>
+            </div>
+          </div>
+
+          <div class="tool-tile">
+            <div class="tool-tile__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h3v6H9a3 3 0 0 1 0-6zM12 3h3a3 3 0 0 1 0 6h-3V3zM9 9h3v6H9a3 3 0 0 1 0-6zM9 15h3v3a3 3 0 1 1-3-3z"/><circle cx="15" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Figma</h4>
+              <p>Interfaces UI/UX</p>
+            </div>
+          </div>
+
+          <div class="tool-tile">
+            <div class="tool-tile__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-3.5 7-9V5l-7-2.5L5 5v7c0 5.5 7 9 7 9z"/></svg>
+            </div>
+            <div>
+              <h4>Nmap &amp; Burp</h4>
+              <p>Analyse &amp; Sécurité Web</p>
+            </div>
+          </div>
+
+          <div class="tool-tile">
+            <div class="tool-tile__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div>
+              <h4>HTML, CSS &amp; JS</h4>
+              <p>Développement Web</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parcours -->
+      <section class="content-section" id="journey">
+        <h2 class="sawad-title section-heading">PARCOURS</h2>
+
+        <div class="experience-list">
+          <div class="experience-row">
+            <div class="experience-row__head">
+              <h3>Licence Informatique (3ème année / L3) — USTHB</h3>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>
+              Formation en informatique à l’Université des Sciences et de la Technologie Houari Boumediene : algorithmique, structures de données, systèmes d’exploitation, réseaux et bases de données.
+            </p>
+            <span class="experience-row__date mono">3ème année (L3) · USTHB · Alger, Algérie</span>
+          </div>
+
+          <div class="experience-row">
+            <div class="experience-row__head">
+              <h3>Apprentissage Cybersécurité</h3>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>
+              Exploration continue de la sécurité informatique, administration Linux, compréhension des failles web (OWASP) et pratique sur plateformes d’entraînement.
+            </p>
+            <span class="experience-row__date mono">TryHackMe · Root-Me · Linux</span>
+          </div>
+
+          <div class="experience-row">
+            <div class="experience-row__head">
+              <h3>Création Graphique &amp; UI</h3>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>
+              Conception d’affiches, logotypes, identités visuelles et maquettes d’interfaces numériques en combinant typographie moderne et grilles épurées.
+            </p>
+            <span class="experience-row__date mono">Illustrator · Photoshop · Figma</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="content-section" id="contact">
+        <h2 class="sawad-title section-heading">
+          TRAVAILLONS<br />
+          <span class="sawad-title--muted">ENSEMBLE</span>
+        </h2>
+
+        <form class="sawad-form" id="contactForm" novalidate>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="name">Nom</label>
+              <input type="text" id="name" name="name" placeholder="Ton nom ou organisation" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="exemple@mail.com" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="subject">Sujet</label>
+            <select id="subject" name="subject">
+              <option value="design">Design Graphique / Identité Visuelle</option>
+              <option value="cyber">Cybersécurité / Développement</option>
+              <option value="stage">Stage / Opportunité étudiante</option>
+              <option value="other">Autre demande</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Parle-moi de ton idée ou besoin..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--orange btn--full">Envoyer le message</button>
+          <p class="form-feedback mono" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p class="mono">© <span id="year"></span> BRAHMI AYUB · USTHB · Alger, Algérie</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
